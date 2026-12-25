@@ -105,7 +105,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:28px 0 8px}
 #indexBody[data-fade='bottom']{-webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(to bottom,#000 calc(100% - 28px),transparent)}
 #indexBody[data-fade='top']{-webkit-mask-image:linear-gradient(to bottom,transparent,#000 28px);mask-image:linear-gradient(to bottom,transparent,#000 28px)}
 #indexBody[data-fade='both']{-webkit-mask-image:linear-gradient(to bottom,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(to bottom,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
-.handle{width:44px;height:5px;border-radius:99px;background:#d8c9ae;margin:10px auto 2px;touch-action:none;cursor:grab}
+.sheet>.handle{flex:0 0 auto;width:44px;height:5px;min-height:5px;border-radius:99px;background:#d8c9ae;opacity:1;margin:10px auto 2px;touch-action:none;cursor:grab}
 .aboutlogo{width:80px;height:auto;max-width:34vw;object-fit:contain;object-position:center;mix-blend-mode:multiply;display:block;margin:0 auto 8px}
 .undo{position:fixed;bottom:calc(104px + env(safe-area-inset-bottom));box-shadow:var(--shadow);pointer-events:none;right:16px;left:16px;max-width:420px;margin:auto;z-index:120;background:#2B1D12;color:#fff;border-radius:12px;padding:10px 14px;display:none;align-items:center;justify-content:space-between;font-size:14px;font-weight:600}
 .undo.show{display:flex}.undo.inSheet{bottom:auto;top:calc(14px + env(safe-area-inset-top))}.cartrow .ccat{display:block;color:var(--muted);font-size:12px;font-weight:500;line-height:1.35}.undo button{pointer-events:auto;padding:6px 4px;background:transparent;border:0;color:#f2c66d;font-weight:800;font-size:14px}
@@ -578,8 +578,9 @@ function syncCart(){
  if(hint){hint.hidden=!showNameError;hint.textContent=showNameError?missing:'';}
  if($('custName'))$('custName').setAttribute('aria-invalid',showNameError);
  if(lines.length&&!missing){
-   let msg='مرحباً أكد، أريد أطلب:\n'+lines.map(L=>'• '+L.name+(L.dup?' ('+L.cat+')':'')+' ×'+L.q+' = '+fmt(L.price*L.q)+' د.ع').join('\n')+
-    '\nالمجموع: '+fmt(total)+' د.ع'+(table?'\nرقم الطاولة: '+table:'\nالاسم: '+nm.trim())+(nt.trim()?'\nملاحظات: '+nt.trim():'');
+   const itemLines=lines.map((L,i)=>(i+1)+'. '+L.name+(L.dup?' ('+L.cat+')':'')+'\nالكمية: '+L.q+'\nالمبلغ: '+fmt(L.price*L.q)+' د.ع').join('\n\n');
+   const details=[];if(nm.trim())details.push('الاسم: '+nm.trim());if(table)details.push('رقم الطاولة: '+table);if(nt.trim())details.push('ملاحظات: '+nt.trim());
+   let msg='مرحباً أكد،\nأرغب بطلب ما يلي:\n\n*الأصناف*\n'+itemLines+'\n\n*المجموع الكلي: '+fmt(total)+' د.ع*'+(details.length?'\n\n*بيانات الطلب*\n'+details.join('\n'):'')+'\n\nشكراً لكم.';
   wa.href='https://wa.me/9647768444644?text='+encodeURIComponent(msg);
   wa.classList.remove('off');wa.removeAttribute('tabindex');wa.setAttribute('aria-disabled','false');
  }else{wa.removeAttribute('href');wa.classList.add('off');wa.removeAttribute('tabindex');wa.setAttribute('aria-disabled','true');}
@@ -794,7 +795,8 @@ $('cakeWhen').min=new Date(Date.now()-new Date().getTimezoneOffset()*60000).toIS
    err.hidden=!bad;err.textContent=bad;$('cakeSize').setAttribute('aria-invalid',!size);$('cakeWhen').setAttribute('aria-invalid',!when||new Date(when)<new Date());
    if(bad){(!size?$('cakeSize'):$('cakeWhen')).focus();return;}
    const whenAr=new Date(when).toLocaleString('ar-IQ-u-nu-latn',{weekday:'long',day:'numeric',month:'long',year:'numeric',hour:'numeric',minute:'2-digit'});
-  let msg='مرحباً أكد، أريد أطلب كيك مناسبات:\nالحجم: '+size+(txt?'\nالكتابة على الكيك: '+txt:'')+'\nموعد الاستلام: '+whenAr+(window.__tableNo?'\nرقم الطاولة: '+window.__tableNo:'');
+  const cakeDetails=['الحجم: '+size];if(txt)cakeDetails.push('الكتابة على الكيك: '+txt);cakeDetails.push('موعد الاستلام: '+whenAr);if(window.__tableNo)cakeDetails.push('رقم الطاولة: '+window.__tableNo);
+  let msg='مرحباً أكد،\nأرغب بطلب كيك مناسبات:\n\n*تفاصيل الكيك*\n'+cakeDetails.join('\n')+'\n\nشكراً لكم.';
   open('https://wa.me/9647768444644?text='+encodeURIComponent(msg),'_blank','noopener');});
  // fly to cart
  window.fly=function(from){if(reduced||!from)return;const a=(from.left!==undefined&&from.width!==undefined)?from:from.getBoundingClientRect(),b=$('dockCart').getBoundingClientRect();if(!a.width||!a.height||!b.width)return;
