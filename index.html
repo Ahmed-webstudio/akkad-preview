@@ -436,9 +436,9 @@ html:has(body.view-home),body.view-home{background:#f3ead9!important}
 .sheethead .sheetx:active{transform:translateY(-50%) scale(.96)}
 /* Ahmed: drag sheet header/title down to close, never pull-refresh */
 .sheet{overscroll-behavior:contain}.sheetbody{overscroll-behavior:contain}.sheet .handle,.sheethead{touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none}.sheethead .sheetx{touch-action:manipulation;cursor:pointer}
-/* Ahmed: delete toast stays 1s, then gentle fade; opacity/transform only */
-.undo{display:flex;opacity:0;visibility:hidden;transform:translate3d(0,-6px,0);transition:opacity .45s ease,transform .45s cubic-bezier(.22,.61,.36,1),visibility 0s linear .45s;will-change:opacity,transform}
-.undo.show{opacity:1;visibility:visible;transform:translate3d(0,0,0);transition:opacity .28s ease,transform .28s cubic-bezier(.22,.61,.36,1),visibility 0s}
+/* Ahmed: delete toast stays 1s, then fades in place; opacity only, no movement */
+.undo{display:flex;opacity:0;visibility:hidden;transform:none;transition:opacity .45s ease,visibility 0s linear .45s;will-change:opacity}
+.undo.show{opacity:1;visibility:visible;transform:none;transition:opacity .28s ease,visibility 0s}
 @media(prefers-reduced-motion:reduce){.undo,.undo.show{transform:none;transition:opacity .15s ease,visibility 0s linear .15s}.undo.show{transition:opacity .15s ease,visibility 0s}}
 .sheetx,.rm,.clearx{display:inline-flex;align-items:center;justify-content:center;line-height:0}
 .sheetx svg,.rm svg,.clearx svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.7;stroke-linecap:round}
