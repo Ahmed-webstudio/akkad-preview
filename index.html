@@ -9,7 +9,7 @@ body{margin:0;font-family:Cairo,sans-serif;background:linear-gradient(180deg,#f7
 body.has-cart{padding-bottom:196px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 /* HERO fits first screen */
-.hero{min-height:auto;display:flex;flex-direction:column;align-items:center;text-align:center;padding:calc(8px + env(safe-area-inset-top)) 18px 16px;position:relative;background:radial-gradient(120% 70% at 50% 0%,#fbf1da 0%,var(--paper) 55%,var(--paper2) 100%)}
+.hero{min-height:auto;display:flex;flex-direction:column;align-items:center;text-align:center;padding:calc(8px + env(safe-area-inset-top)) 18px 84px;position:relative;background:radial-gradient(120% 70% at 50% 0%,#fbf1da 0%,var(--paper) 55%,var(--paper2) 100%)}
 .logo{width:clamp(58px,9svh,84px);height:auto;mix-blend-mode:multiply;filter:saturate(1.25) contrast(1.05)}
 .loc{display:inline-flex;align-items:center;gap:6px;margin-top:2px;color:var(--green);font-weight:800;font-size:15px;text-decoration:none;background:rgba(255,248,234,.65);border:1px solid rgba(184,134,46,.45);padding:3px 14px;border-radius:999px}
 .loc svg{width:16px;height:16px}
@@ -32,9 +32,9 @@ body.has-cart{padding-bottom:196px}
 .search{width:100%;height:46px;border-radius:999px;border:1.5px solid rgba(184,134,46,.55);background:var(--cream);padding:0 44px 0 18px;font-family:Cairo;font-size:16px;font-weight:600;color:var(--ink);outline:none}
 .search:focus{border-color:var(--green2);box-shadow:0 0 0 3px rgba(10,92,77,.18)}
 .searchwrap svg{position:absolute;right:15px;top:50%;transform:translateY(-50%);width:19px;height:19px;color:var(--gold)}
-.groups{display:flex;gap:8px;overflow-x:auto;padding:10px 26px 4px;scrollbar-width:none;max-width:640px;margin:0 auto;scroll-snap-type:x proximity;-webkit-mask-image:linear-gradient(90deg,transparent,#000 26px,#000 calc(100% - 26px),transparent);mask-image:linear-gradient(90deg,transparent,#000 26px,#000 calc(100% - 26px),transparent)}
+.groups{display:flex;gap:8px;overflow-x:auto;padding:10px 14px 6px;scrollbar-width:none;max-width:640px;margin:0 auto;scroll-snap-type:x proximity;scroll-padding-inline:14px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 34px,#000 calc(100% - 34px),transparent);mask-image:linear-gradient(90deg,transparent,#000 34px,#000 calc(100% - 34px),transparent)}
 .groups::-webkit-scrollbar{display:none}
-.gchip{flex:0 0 auto;scroll-snap-align:center;border:1.5px solid rgba(6,71,60,.35);background:rgba(255,248,234,.75);color:var(--green);font-family:Cairo;font-weight:800;font-size:14.5px;padding:8px 16px;border-radius:999px;cursor:pointer;transition:all .25s}
+.gchip{flex:0 0 43%;max-width:230px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;scroll-snap-align:start;border:1.5px solid rgba(6,71,60,.35);background:rgba(255,248,234,.75);color:var(--green);font-family:Cairo;font-weight:800;font-size:14.5px;padding:8px 16px;border-radius:999px;cursor:pointer;transition:all .25s}
 .gchip.on{background:var(--green);color:var(--cream);border-color:var(--green);box-shadow:0 6px 16px rgba(6,71,60,.3)}
 .gchip small{opacity:.75;font-weight:700}
 /* MENU */
@@ -43,19 +43,19 @@ main{max-width:640px;margin:0 auto;padding:6px 14px 0}
 .sec.in{opacity:1;transform:none}
 .bar{background:linear-gradient(90deg,var(--green),var(--green2));color:var(--cream);font-weight:900;font-size:clamp(20px,5.6vw,25px);padding:9px 18px;border-radius:14px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 8px 20px rgba(6,71,60,.25)}
 .bar small{font-size:13px;font-weight:700;opacity:.85}
-.row{display:flex;align-items:center;gap:8px;min-height:78px;height:auto;padding:10px 6px;border-bottom:1px dashed rgba(184,134,46,.4)}
+.row{display:flex;align-items:center;gap:6px;min-height:58px;height:auto;padding:7px 4px;border-bottom:1px dashed rgba(184,134,46,.4)}
 .row.sel{background:rgba(10,92,77,.07);border-radius:12px}
-.name{font-weight:700;font-size:16.5px;line-height:1.4;flex:1 1 auto;min-width:0;overflow:visible;overflow-wrap:anywhere}
-.dots{flex:0 1 44px;border-bottom:3px dotted rgba(184,134,46,.65);height:0;align-self:center}
-.price{font-weight:900;font-size:16.5px;color:var(--green);white-space:nowrap;min-width:76px;text-align:left}
-.ctrl{flex:0 0 112px;display:flex;justify-content:flex-end}
+.name{font-weight:700;font-size:16px;line-height:1.35;flex:1 1 auto;min-width:0;overflow:visible;overflow-wrap:anywhere}
+.dots{flex:0 1 16px;min-width:6px;border-bottom:3px dotted rgba(184,134,46,.65);height:0;align-self:center}
+.price{font-weight:900;font-size:16px;color:var(--green);white-space:nowrap;min-width:0;text-align:left}.unit{display:block;font-size:12px;font-weight:700;color:#8a6a3b;line-height:1.2}
+.ctrl{flex:0 0 104px;display:flex;justify-content:flex-end}
 .add{width:44px;height:44px;border-radius:50%;border:0;background:linear-gradient(180deg,var(--gold2),var(--gold));color:#fff;font-size:24px;font-weight:900;cursor:pointer;box-shadow:0 6px 14px rgba(184,134,46,.4);transition:transform .15s}
 .add:active{transform:scale(.9)}
 .qty{display:none;align-items:center;gap:2px;background:var(--cream);border:1.5px solid rgba(184,134,46,.6);border-radius:999px;padding:2px}
 .row.sel .qty{display:flex}.row.sel .add{display:none}
 .qbtn{width:38px;height:40px;border:0;background:transparent;font-size:20px;font-weight:900;color:var(--green);cursor:pointer;font-family:Cairo}
 .qty b{min-width:22px;text-align:center;font-size:16px}
-.empty{display:none;text-align:center;font-weight:800;font-size:17px;padding:36px 0;color:#7a5a33}
+.searchhead{display:none;margin:14px 2px 2px;font-size:18px;font-weight:900;color:var(--green)}.searchhead.show{display:block}.empty{display:none;text-align:center;font-weight:800;font-size:17px;padding:36px 0;color:#7a5a33}
 /* ABOUT */
 .about{margin:34px 0 10px;background:linear-gradient(160deg,#fff8ea,#f1dfba);border:1.5px solid rgba(184,134,46,.5);border-radius:24px;padding:26px 22px;text-align:center;scroll-margin-top:124px;box-shadow:0 14px 34px rgba(61,36,18,.14)}
 .about h2{margin:0 0 8px;font-size:27px;font-weight:900;color:var(--green)}
@@ -66,12 +66,12 @@ main{max-width:640px;margin:0 auto;padding:6px 14px 0}
 .about svg{width:17px;height:17px}
 footer{text-align:center;padding:18px 14px 6px;font-weight:700;color:#7a5a33;font-size:14.5px}
 /* DOCK + CART */
-.dock{position:fixed;bottom:calc(10px + env(safe-area-inset-bottom));right:12px;left:12px;max-width:616px;margin:0 auto;z-index:50;display:flex;gap:8px;background:rgba(6,71,60,.96);border-radius:999px;padding:7px;box-shadow:0 16px 36px rgba(6,71,60,.4);transform:translateY(90px);transition:transform .45s cubic-bezier(.22,1.2,.36,1)}
+.dock{position:fixed;bottom:calc(10px + env(safe-area-inset-bottom));right:12px;left:12px;max-width:616px;margin:0 auto;z-index:50;display:flex;gap:8px;background:rgba(6,71,60,.96);border-radius:999px;padding:7px;box-shadow:0 16px 36px rgba(6,71,60,.4);transform:none;transition:transform .45s cubic-bezier(.22,1.2,.36,1)}
 .dock.show{transform:none}
 .dock button{flex:1;border:0;background:transparent;color:var(--cream);font-family:Cairo;font-weight:800;font-size:15px;line-height:1.15;padding:10px 6px;border-radius:999px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px;white-space:normal;overflow:visible}
 .dock button svg{width:18px;height:18px;flex:0 0 auto}
 .dock .cur{background:rgba(255,248,234,.16);flex:1.25}
-.dock button:active{background:rgba(255,248,234,.25)}
+.dock button:active{background:rgba(255,248,234,.25)}.dock button.on{background:var(--cream);color:var(--green)}.dock .cur small{display:block;font-size:11px;font-weight:700;opacity:.8}
 .cartbar{position:fixed;bottom:calc(76px + env(safe-area-inset-bottom));right:12px;left:12px;max-width:616px;margin:0 auto;z-index:49;display:flex;align-items:center;gap:12px;background:var(--cream);border:1.5px solid rgba(184,134,46,.6);border-radius:999px;padding:8px 10px 8px 20px;box-shadow:0 16px 36px rgba(61,36,18,.28);transform:translateY(90px);opacity:0;transition:all .4s cubic-bezier(.22,1.2,.36,1);pointer-events:none}
 body.has-cart .cartbar{transform:none;opacity:1;pointer-events:auto}
 .tot{font-weight:900;font-size:16.5px;flex:1}
@@ -81,7 +81,7 @@ body.has-cart .cartbar{transform:none;opacity:1;pointer-events:auto}
 .scrim.open{opacity:1;pointer-events:auto}
 .sheet{position:fixed;right:0;left:0;bottom:0;z-index:61;background:linear-gradient(180deg,#fdf3dc,var(--paper));border-radius:28px 28px 0 0;max-height:82svh;overflow-y:auto;padding:12px 18px calc(22px + env(safe-area-inset-bottom));transform:translateY(105%);transition:transform .5s cubic-bezier(.22,1.15,.36,1);box-shadow:0 -18px 44px rgba(61,36,18,.35)}
 .sheet.open{transform:none}
-.grab{width:52px;height:5px;border-radius:99px;background:rgba(184,134,46,.6);margin:2px auto 12px}
+.sheetx{position:absolute;top:12px;left:14px;width:42px;height:42px;border-radius:50%;border:1.5px solid rgba(184,134,46,.55);background:var(--cream);color:var(--green);font-size:24px;font-weight:900;cursor:pointer;line-height:1}.grab{width:52px;height:5px;border-radius:99px;background:rgba(184,134,46,.6);margin:2px auto 12px}
 .sheet h3{margin:0 0 4px;text-align:center;font-size:21px;font-weight:900;color:var(--green)}
 .sheet .hint{text-align:center;margin:0 0 14px;font-weight:600;color:#7a5a33;font-size:14.5px}
 .sgroup{font-weight:900;color:var(--gold);font-size:15px;margin:16px 2px 8px}
@@ -110,11 +110,11 @@ body.has-cart .cartbar{transform:none;opacity:1;pointer-events:auto}
 <div class="tools" id="menu"><div class="progress" id="prog"></div>
 <div class="searchwrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input class="search" id="q" type="search" placeholder="شنو تحب تطلب؟ ابحث هنا"></div>
 <div class="groups" id="groups"></div></div>
-<main id="main"><p class="empty" id="empty">ما لگينا صنف بهالاسم، جرّب كلمة ثانية</p>
+<main id="main"><p class="searchhead" id="searchHead" aria-live="polite"></p><p class="empty" id="empty">ما لگينا صنف بهالاسم، جرّب كلمة ثانية</p>
 <section class="about" id="about"><h2>منو إحنا؟</h2>
 <p>أكد مخابز وحلويات وكافيه في بعقوبة، تقاطع القدس، مجاور مخلد ابو الكص.</p>
 <p>مخبوزات وحلويات وكيك وهدايا، وسيت إفطار وقهوة وعصائر، كلها بمكان واحد.</p>
-<p>يومياً من 8 صباحاً – 12 ليلاً</p>
+<p>يومياً من 8 صباحاً – 12 ليلاً</p><p>الوحدات المذكورة (كيلو، علبة، قطعة) كما هي منشورة، وباقي الأصناف يؤكد المحل وحدتها عند الطلب.</p>
 <div class="links">
 <a href="https://instagram.com/akkad_diyala" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.2" fill="currentColor" stroke="none"/></svg><span dir="ltr">Instagram</span></a>
 <a class="alt" href="https://www.google.com/maps/search/?api=1&query=%D8%A3%D9%83%D8%AF+%D9%85%D8%AE%D8%A7%D8%A8%D8%B2+%D9%88%D8%AD%D9%84%D9%88%D9%8A%D8%A7%D8%AA+%D8%AA%D9%82%D8%A7%D8%B7%D8%B9+%D8%A7%D9%84%D9%82%D8%AF%D8%B3+%D8%A8%D8%B9%D9%82%D9%88%D8%A8%D8%A9" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>الموقع على الخريطة</a>
@@ -124,11 +124,11 @@ body.has-cart .cartbar{transform:none;opacity:1;pointer-events:auto}
 <div class="cartbar"><span class="tot" id="tot" aria-live="polite">المجموع: 0 د.ع</span><a class="wa" id="wa" href="#" target="_blank" rel="noopener">اطلب واتساب</a></div>
 <nav class="dock" id="dock" aria-label="التنقل">
 <button id="openSheet"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg>الأقسام</button>
-<button class="cur" id="curBtn">الإفطار</button>
+<button class="cur" id="curBtn"><span><small>القسم الحالي</small><span id="curName">الإفطار</span></span></button>
 <button id="aboutBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="8" r="1.3" fill="currentColor" stroke="none"/></svg>منو إحنا؟</button>
 </nav>
 <div class="scrim" id="scrim"></div>
-<div class="sheet" id="sheet" role="dialog" aria-label="كل الأقسام"><div class="grab"></div><h3>كل الأقسام</h3><p class="hint">اضغط أي قسم وتوصل له مباشرة</p><div id="sheetBody"></div></div>
+<div class="sheet" id="sheet" role="dialog" aria-label="كل الأقسام"><button class="sheetx" id="closeSheet" aria-label="إغلاق الأقسام">×</button><div class="grab"></div><h3>كل الأقسام</h3><p class="hint">اضغط أي قسم وتوصل له مباشرة</p><div id="sheetBody"></div></div>
 <script>
 const CATS=[["الإفطار", [["سيت منيو شخص", 6000], ["سيت منيو شخصين", 12000], ["سيت منيو 4 أشخاص", 24000], ["كاهي", 3000], ["شوربة عدس", 1000], ["خبز", 1000]]], ["الكعك والكليجة والجرك", [["بقسم", 8000], ["علبة كعك ابو سمسم", 6000], ["علبة كعك مدور", 2500], ["كعب الغزال", 12000], ["كعك ابو جوز", 8000], ["كعك ابو دهن (بالكيلو)", 5000], ["كعك ابو سمسم", 6000], ["كعك ساده جيس", 2250], ["موالح", 8000], ["كليجه حلقوم", 6000], ["كليجه مقطعه", 6000], ["معمول", 10000], ["جرك دنماركي", 8000], ["جرك", 1000], ["جرك حجم صغير", 250], ["جرك حجم طول عدل", 500], ["جرك حجم عدل ٢", 1000], ["جرك حجم كبير", 1000], ["سمسمية", 1000], ["قطع جرك دنماركي", 500]]], ["الفطائر", [["فطيرة نوتلا", 1000], ["فطيرة الفاهيتا", 2000], ["فطيرة زعتر بالجبن", 1500], ["فطيرة سنفورة", 1000], ["فطيرة فاهيتا بالجبن", 2500], ["فطيرة كيري", 1000], ["فطيرة محمرة", 1500], ["فطيرة محمرة بالجبن", 2000], ["فطيرة موزريلا", 1000], ["مني بيتزا", 1500]]], ["مناقيش", [["منقوشة جبن", 3000], ["منقوشة زعتر", 3000], ["منقوشة فاهيتا", 4000]]], ["البقلاوة", [["زلابيه", 6000], ["زنود الست", 8000], ["سابليه", 12000], ["سيكال", 20000], ["سيكال قطعه", 2000], ["عش العصفور", 16000], ["علبة حلاوه", 3000], ["فنجان", 16000], ["فيصليه", 16000], ["قطع شوكولاته بالزبيب و القيسيه", 18000], ["قطع كنافه", 1500], ["قطع كنافه حجم كبير", 3500], ["كوكيز عادي", 12000], ["لقيمات", 6000], ["مبرومة", 16000], ["محاشي تركيه", 18000], ["مشكل رافيلو", 12000], ["مشكل معجنات", 15000], ["مشكل مكسرات", 15000], ["بقلاوه ساده", 28000], ["كنافة مكسرات", 18000]]], ["الكيك", [["أنسو كيك", 3000], ["انكليش كيك", 3000], ["سنكرز كيك", 3000], ["قطع كيك دائري", 3000], ["كيك كندر", 4000], ["لندن كيك", 4000], ["موس كيك صغير", 2500], ["موس كيك كبير", 3000], ["ريزو كيك", 5000], ["شيز كيك", 2500], ["كيك رول", 3000], ["ليزي كيك", 3000], ["قالب كيك صغير", 15000], ["قالب كيك كبير", 25000], ["قالب كيك وسط", 20000], ["كيك قالب صغير ساده", 4000], ["كيك قالب وسط ساده", 5000], ["مني كيك", 5000], ["سان سباستيان", 3000]]], ["حلويات الكافيه", [["كريب أكد", 6000], ["كريب كلاسك", 4000], ["كريب فواكه", 5000], ["كريب مكسرات", 5000], ["سوشي كريب", 5000], ["فوتوشيني كريب", 5500], ["وافل", 4000], ["وافل فواكه", 5000], ["وافل مكسرات", 5000], ["وافل أكد", 5500], ["بان كيك", 5000], ["براونز", 5000], ["كرواسون", 5000], ["ماتيلدا", 4000], ["أينون", 5000], ["دونات", 5000], ["دي فرانس", 5000]]], ["حلا جاهز", [["انسلو كيك", 3000], ["ترليشة تركية", 2500], ["تشيز كيك", 3500], ["كوكيز اكد", 4000], ["يزو كيك", 5000], ["شمعة", 1000], ["مياه", 500]]], ["آيس كريم", [["اوريو", 3500], ["أيس كريم اكد", 3500], ["أيس كريم فراولة", 3500], ["سنكرز", 4000], ["فانيلا", 3500], ["كراميل", 3500], ["كندر", 4000], ["لوتس", 3500]]], ["البيتزا", [["بيتزا الفصول الاربعة كبير", 8000], ["بيتزا ببروني صغير", 5000], ["بيتزا ببروني كبير", 8000], ["بيتزا خضار صغير", 5000], ["بيتزا خضار كبير", 8000], ["بيتزا دجاج صغير", 5000], ["بيتزا دجاج كبير", 8000], ["بيتزا لحم صغير", 5000], ["بيتزا لحم كبير", 8000], ["بيتزا مانغريتا", 8000]]], ["أطباق الفواكه", [["أمبراطورية أكد", 7000], ["سلطة فواكه", 5000], ["صحن فواكه كبير", 15000], ["صحن فواكه وسط", 10000], ["كرزات", 5000]]], ["مشروبات حارة", [["أسبريسو دبل", 3000], ["أسبريسو سنغل", 2500], ["بستاشيو لاتيه", 3500], ["سبانش لاتيه", 3500], ["سحلب", 3500], ["قهوة تركية سنغل حلوة", 2500], ["قهوة تركية سنغل وسط", 2500], ["قهوة تركيه دبل", 3500], ["قهوة تركيه سنغل", 2500], ["قهوة جكليتيه", 2500], ["قهوة فرنسية", 2500], ["كابتشينو", 3500], ["كراميل مكياتو", 3500], ["لاتيه", 3000], ["موكاتشينو", 3500], ["نسكافيه", 3500], ["هوت شوكليت", 3500]]], ["القهوة المثلجة", [["ايس لاتيه", 3000], ["ايس سبانش لاتيه", 3500], ["ايس بستاشيو لاتيه", 3500], ["ايس كراميل مكياتو", 3500], ["ايس موكا", 3500], ["فرابتشينو كراميل", 4000], ["فرابتشينو شوكولا", 4000], ["فرابتشينو فانيلا", 4000], ["فرابتشينو لوتس", 4000]]], ["عصائر فرش", [["عصير أناناس", 4000], ["عصير برتقال", 4000], ["عصير رمان", 4000], ["عصير فراولة", 4000], ["عصير كركديه", 4000], ["عصير منكا", 4000], ["ليموناظة", 4000]]], ["مكسات أكد", [["حوامض", 4000], ["برتقال وأناناس", 4000], ["اناناس ومنكا", 4000], ["اناناس وفراولة", 4000], ["اناناس وكركديه", 4000], ["موز وحليب", 4000], ["موز وفراولة", 4000], ["موز وشوكولا", 4000]]], ["السموذي", [["ليمون ونعنع", 4000], ["فراولة", 4000], ["منكا", 4000], ["مكس بيري", 4000], ["بطيخ", 4000]]], ["كوكتيلات", [["تاج سيرجون", 5500], ["دلمون فرش", 5500], ["فواكه استوائية", 5500], ["كوكتيل أفوكاغتو", 7000], ["كوكتيل أكد", 5500]]], ["الموهيتو", [["موهيتو فراولة", 3500], ["موهيتو منكا", 3500], ["موهيتو رمان", 3500], ["موهيتو كلاسيك", 3500], ["موهيتو مكس بيري", 3500], ["موهيتو مارشميلو", 3500], ["موهيتو مالديف", 3500], ["موهيتو تاج عشتار", 3500], ["موهيتو أكد", 3500]]], ["ميلك شيك", [["ميلك شيك اوريو", 4000], ["ميلك شيك بستاشيو", 4000], ["ميلك شيك سنيكرز", 4500], ["ميلك شيك شوكولا", 4000], ["ميلك شيك فانيلا", 4000], ["ميلك شيك فراولة", 4000], ["ميلك شيك كراميل", 4000], ["ميلك شيك كندر", 4500], ["ميلك شيك لوتس", 4000]]], ["أنيرجي", [["أكد", 3500], ["باشن فروت", 3500], ["صودا ليمون", 1500], ["لبن", 1000], ["مكس بيري", 3500], ["مكسيكي", 3500]]], ["أعشاب طبيعية", [["بابونج", 1500], ["زنجبيل حليب وعسل", 2000], ["زنجبيل عسل وليمون", 1500], ["زهورات شامية", 1500], ["شاي", 1000], ["شاي أكد بالفستق", 1500], ["شاي نعناع", 1500], ["يانسون", 1500]]], ["أراكيل", [["اركيلة أكد", 7000], ["أضافة حجر", 4000], ["أنكليزي", 7000], ["تفاحتين", 7000], ["علج ونعنع", 7000], ["ليمون ونعنع", 7000], ["معجنات", 7000]]], ["الهدايا", [["ارقام اعياد الميلاد حجم كبير", 1500], ["ارقام اعياد ميلاد حجم صغير", 1000], ["ايدن كاكاو وجكليه", 8000], ["جكليه احمر", 10000], ["جكليه اسود", 10000], ["جكليه مشكل", 7500], ["سلة جكليه صغيره", 8000], ["سلة جكليه كبيره", 20000], ["شمع اقلام", 2000], ["شمع اكبار", 500], ["شمع امي الغاليه", 1500], ["شمع جيس اطوال", 3000], ["شمع قصير", 1500], ["شمع قصير ٢", 1500], ["شمع كلمة ميلاد", 2500], ["شمع نجمه", 2000], ["طشار ابو طكه", 2000], ["طشار النجم الصغير", 2500], ["طشار النجم الكبير", 3000], ["كبوس لمع حجم صغير", 1500], ["كبوسات ابو لمع اكبار", 2000], ["كبوسات ميكي موس وشكاله", 2000], ["نفاخ ملون", 1000]]]],GROUPS=[{"name": "الإفطار والمخبز", "cats": ["الإفطار", "الكعك والكليجة والجرك", "الفطائر", "مناقيش"]}, {"name": "الحلويات والكيك", "cats": ["البقلاوة", "الكيك", "حلويات الكافيه", "حلا جاهز", "آيس كريم"]}, {"name": "الأطباق والبيتزا", "cats": ["البيتزا", "أطباق الفواكه"]}, {"name": "المشروبات", "cats": ["مشروبات حارة", "القهوة المثلجة", "عصائر فرش", "مكسات أكد", "السموذي", "كوكتيلات", "الموهيتو", "ميلك شيك", "أنيرجي", "أعشاب طبيعية"]}, {"name": "الكافيه والأراكيل", "cats": ["أراكيل"]}, {"name": "الهدايا", "cats": ["الهدايا"]}];
 const cart=new Map(),fmt=n=>n.toLocaleString('en-US');
@@ -139,7 +139,7 @@ CATS.forEach(([cat,items],ci)=>{
  const s=document.createElement('section');s.className='sec';s.id='s'+ci;s.dataset.cat=cat;
  s.innerHTML='<div class="bar"><span>'+cat+'</span><small>'+items.length+' صنف</small></div>';
  items.forEach(([name,price])=>{const key=cat+'|'+name;const r=document.createElement('div');r.className='row';r.dataset.name=name;r.dataset.cat=cat;
-  r.innerHTML='<span class="name">'+name+'</span><span class="dots"></span><span class="price">'+fmt(price)+' د.ع</span><span class="ctrl"><button class="add" aria-label="أضف '+name+'">+</button><span class="qty"><button class="qbtn minus" aria-label="نقص">−</button><b>1</b><button class="qbtn plus" aria-label="زود">+</button></span></span>';
+  const unit=name.includes('بالكيلو')?'للكيلو':name.startsWith('علبة')?'للعلبة':name.includes('جيس')?'للجيس':name.includes('قطعه')?'للقطعة':name.startsWith('سيت منيو')?'للسيت':name==='مياه'?'للتر':'';r.innerHTML='<span class="name">'+name+(unit?'<span class="unit">'+unit+'</span>':'')+'</span><span class="dots"></span><span class="price">'+fmt(price)+' د.ع</span><span class="ctrl"><button class="add" aria-label="أضف '+name+'">+</button><span class="qty"><button class="qbtn minus" aria-label="نقص">−</button><b>1</b><button class="qbtn plus" aria-label="زود">+</button></span></span>';
   const set=q=>{if(q<=0){cart.delete(key);r.classList.remove('sel')}else{cart.set(key,{name,price,q});r.classList.add('sel');r.querySelector('.qty b').textContent=q}update()};
   r.querySelector('.add').onclick=()=>set(1);r.querySelector('.plus').onclick=()=>set((cart.get(key)?.q||0)+1);r.querySelector('.minus').onclick=()=>set((cart.get(key)?.q||0)-1);
   s.appendChild(r)});
@@ -160,27 +160,31 @@ GROUPS.forEach(g=>{const h=document.createElement('div');h.className='sgroup';h.
 const sheet=document.getElementById('sheet'),scrim=document.getElementById('scrim');
 function openSheet(){sheet.classList.add('open');scrim.classList.add('open');document.body.style.overflow='hidden'}
 function closeSheet(){sheet.classList.remove('open');scrim.classList.remove('open');document.body.style.overflow=''}
-document.getElementById('openSheet').onclick=openSheet;scrim.onclick=closeSheet;
+document.getElementById('openSheet').onclick=openSheet;document.getElementById('closeSheet').onclick=closeSheet;scrim.onclick=closeSheet;
 addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
 let ty=null;sheet.addEventListener('touchstart',e=>ty=e.touches[0].clientY,{passive:true});
 sheet.addEventListener('touchmove',e=>{if(ty!==null&&e.touches[0].clientY-ty>70&&sheet.scrollTop<=0){closeSheet();ty=null}},{passive:true});
 function clearSearch(){const q=document.getElementById('q');if(!q.value)return;q.value='';applySearch('')}
-function applySearch(v){let any=false;
- document.querySelectorAll('.sec').forEach(s=>{let shown=0;const rows=s.querySelectorAll('.row');rows.forEach(r=>{const m=!v||r.dataset.name.includes(v)||r.dataset.cat.includes(v);r.style.display=m?'flex':'none';if(m)shown++});s.style.display=shown?'block':'none';s.querySelector('.bar small').textContent=(v?shown+' من '+rows.length:rows.length)+' صنف';if(shown)any=true});
+let searchTimer=null,lastSearchFirst='';
+function applySearch(v){let any=false,total=0;
+ document.querySelectorAll('.sec').forEach(s=>{let shown=0;const rows=s.querySelectorAll('.row');rows.forEach(r=>{const m=!v||r.dataset.name.includes(v)||r.dataset.cat.includes(v);r.style.display=m?'flex':'none';if(m)shown++});s.style.display=shown?'block':'none';s.querySelector('.bar small').textContent=(v?shown+' من '+rows.length:rows.length)+' صنف';total+=shown;if(shown)any=true});
  document.getElementById('empty').style.display=any?'none':'block';
- const f=[...document.querySelectorAll('.sec')].find(x=>x.style.display!=='none');if(f)setActive(+f.id.slice(1))}
+ const head=document.getElementById('searchHead');head.classList.toggle('show',!!v);head.textContent=v?(any?'لقينا '+total+' صنف':'ما لقينا نتائج'):'';
+ const f=[...document.querySelectorAll('.sec')].find(x=>x.style.display!=='none');if(f)setActive(+f.id.slice(1));
+ clearTimeout(searchTimer);
+ if(v&&f){const first=f.id;searchTimer=setTimeout(()=>{if(first!==lastSearchFirst){lastSearchFirst=first;const off=document.querySelector('.tools').offsetHeight+14;scrollTo({top:Math.max(0,f.getBoundingClientRect().top+scrollY-off),behavior:'smooth'})}},350)}else lastSearchFirst=''}
 document.getElementById('q').addEventListener('input',e=>applySearch(e.target.value.trim()));
 function update(){let t=0,lines=[];cart.forEach(v=>{t+=v.price*v.q;lines.push('• '+v.name+' × '+v.q+' = '+fmt(v.price*v.q)+' د.ع')});
  document.getElementById('tot').textContent='المجموع: '+fmt(t)+' د.ع';
  document.body.classList.toggle('has-cart',cart.size>0);
- const msg=lines.length?'مرحباً أكد، أريد أطلب:\n'+lines.join('\n')+'\nالمجموع: '+fmt(t)+' د.ع':'مرحباً أكد، أريد أستفسر عن طلب';
+ const msg=lines.length?'مرحباً أكد، أريد أطلب:\n'+lines.join('\n')+'\nالمجموع: '+fmt(t)+' د.ع\nالاستلام: توصيل / من المحل\nالاسم: \nالعنوان (إذا توصيل): ':'مرحباً أكد، أريد أستفسر عن طلب';
  document.getElementById('wa').href='https://wa.me/9647768444644?text='+encodeURIComponent(msg)}
 update();
 let activeCat=-1,jumpLockUntil=0;
 function setActive(ci){if(ci===activeCat)return;activeCat=ci;const cat=CATS[ci][0],gi=groupOf[cat];
  document.querySelectorAll('.gchip').forEach((x,j)=>{x.classList.toggle('on',j===gi);if(j===gi){const r=x.getBoundingClientRect(),w=groupsEl.getBoundingClientRect();if(r.left<w.left+6||r.right>w.right-6)groupsEl.scrollTo({left:x.offsetLeft-(groupsEl.clientWidth-x.offsetWidth)/2,behavior:'smooth'})}});
  document.querySelectorAll('.scat').forEach(x=>x.classList.toggle('on',+x.dataset.ci===ci));
- document.getElementById('curBtn').textContent=cat}
+ document.getElementById('curName').textContent=cat;document.getElementById('aboutBtn').classList.remove('on')}
 function jumpTo(ci){jumpLockUntil=Date.now()+1400;setActive(ci);
  const go=()=>{const t=document.getElementById('s'+ci);const off=document.querySelector('.tools').offsetHeight+14;
   scrollTo({top:Math.max(0,t.getBoundingClientRect().top+scrollY-off),behavior:'smooth'})};
@@ -197,7 +201,7 @@ let tick=false;
 addEventListener('scroll',()=>{if(tick)return;tick=true;requestAnimationFrame(()=>{tick=false;
  const y=scrollY,h=document.documentElement.scrollHeight-innerHeight;
  document.getElementById('prog').style.width=(h>0?Math.min(100,y/h*100):0)+'%';
- document.getElementById('dock').classList.toggle('show',y>innerHeight*.55);
+ document.getElementById('dock').classList.add('show');const ab=document.getElementById('about');if(ab.getBoundingClientRect().top<=innerHeight*.45&&ab.getBoundingClientRect().bottom>120){document.getElementById('aboutBtn').classList.add('on');document.getElementById('curName').textContent='منو إحنا؟'}
  if(Date.now()<jumpLockUntil)return;
  const line=document.querySelector('.tools').offsetHeight+30;
  const vis=[...document.querySelectorAll('.sec')].filter(s=>s.style.display!=='none');
