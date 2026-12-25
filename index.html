@@ -348,6 +348,7 @@ function syncCart(){
  if(lines.length&&!missing){
    let msg='مرحباً أكد، أريد أطلب:\n'+lines.map(L=>'• '+L.name+(L.dup?' ('+L.cat+')':'')+' ×'+L.q+' = '+fmt(L.price*L.q)+' د.ع').join('\n')+
     '\nالمجموع: '+fmt(total)+' د.ع\nطريقة الاستلام: '+fulfil+(table?'\nرقم الطاولة: '+table:'\nالاسم: '+nm.trim()+(fulfil==='توصيل'?'\nالعنوان: '+ad.trim():''))+(nt.trim()?'\nملاحظات: '+nt.trim():'');
+  wa.href='https://wa.me/9647768444644?text='+encodeURIComponent(msg);
   wa.classList.remove('off');wa.removeAttribute('tabindex');wa.setAttribute('aria-disabled','false');
  }else{wa.removeAttribute('href');wa.classList.add('off');wa.tabIndex=-1;wa.setAttribute('aria-disabled','true');}
 }
