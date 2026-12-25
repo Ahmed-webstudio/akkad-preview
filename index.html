@@ -436,9 +436,10 @@ html:has(body.view-home),body.view-home{background:#f3ead9!important}
 .sheethead .sheetx:active{transform:translateY(-50%) scale(.96)}
 /* Ahmed: drag sheet header/title down to close, never pull-refresh */
 .sheet{overscroll-behavior:contain}.sheetbody{overscroll-behavior:contain}.sheet .handle,.sheethead{touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none}.sheethead .sheetx{touch-action:manipulation;cursor:pointer}
-/* Ahmed: delete toast 1s then fade; neater slightly bold X icons */
-.undo{display:flex;opacity:0;visibility:hidden;transform:translateY(-4px);transition:opacity .35s ease,transform .35s ease,visibility 0s linear .35s}
-.undo.show{opacity:1;visibility:visible;transform:none;transition:opacity .22s ease,transform .22s ease}
+/* Ahmed: delete toast stays 1s, then gentle fade; opacity/transform only */
+.undo{display:flex;opacity:0;visibility:hidden;transform:translate3d(0,-6px,0);transition:opacity .45s ease,transform .45s cubic-bezier(.22,.61,.36,1),visibility 0s linear .45s;will-change:opacity,transform}
+.undo.show{opacity:1;visibility:visible;transform:translate3d(0,0,0);transition:opacity .28s ease,transform .28s cubic-bezier(.22,.61,.36,1),visibility 0s}
+@media(prefers-reduced-motion:reduce){.undo,.undo.show{transform:none;transition:opacity .15s ease,visibility 0s linear .15s}.undo.show{transition:opacity .15s ease,visibility 0s}}
 .sheetx,.rm,.clearx{display:inline-flex;align-items:center;justify-content:center;line-height:0}
 .sheetx svg,.rm svg,.clearx svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.7;stroke-linecap:round}
 .rm svg{width:17px;height:17px}
@@ -540,7 +541,7 @@ const keyById={},idByKey={};CATS.forEach((c,ci)=>c[1].forEach((_,ii)=>{const id=
 const cart=new Map(),fmt=n=>n.toLocaleString('en-US');let lastDeleted=null,undoTimer;
 try{const saved=JSON.parse(localStorage.getItem('akkad-cart-v2')||localStorage.getItem('akkad-cart-v1')||'[]');if(Array.isArray(saved))saved.forEach(([key,q])=>{q=Math.floor(+q);const k=keyById[key]||(/^\d+:\d+$/.test(key)?key:null);if(k&&q>0)cart.set(k,Math.min(99,q));});}catch(e){}
 function saveCart(){try{localStorage.setItem('akkad-cart-v2',JSON.stringify([...cart].map(([k,q])=>[idByKey[k],q])));}catch(e){}}
-function showUndo(){const u=document.getElementById('undo');u.classList.toggle('inSheet',document.getElementById('cartSheet').classList.contains('open'));u.classList.add('show');clearTimeout(undoTimer);undoTimer=setTimeout(()=>u.classList.remove('show','inSheet'),1000);}
+let undoHideTimer;function hideUndo(){const u=document.getElementById('undo');clearTimeout(undoTimer);u.classList.remove('show');clearTimeout(undoHideTimer);undoHideTimer=setTimeout(()=>{if(!u.classList.contains('show'))u.classList.remove('inSheet');},480);} function showUndo(){const u=document.getElementById('undo');clearTimeout(undoTimer);clearTimeout(undoHideTimer);const inSheet=document.getElementById('cartSheet').classList.contains('open');if(u.classList.contains('inSheet')!==inSheet){u.classList.toggle('inSheet',inSheet);void u.offsetWidth;}requestAnimationFrame(()=>{u.classList.add('show');undoTimer=setTimeout(hideUndo,1000);});}
 const $=id=>document.getElementById(id);
 const groupOf={};GROUPS.forEach((g,gi)=>g.cats.forEach(c=>groupOf[c]=gi));
 function unitOf(name){return name==='مياه'?' للتر':'';}
@@ -799,7 +800,7 @@ document.querySelectorAll('.sheet').forEach(sh=>{let y0=null,pid=null;
  const move=e=>{if(y0===null||e.pointerId!==pid)return;const dy=Math.max(0,e.clientY-y0);if(dy>0)e.preventDefault();sh.style.transform='translateY('+dy+'px)';};
  const end=e=>{if(y0===null||e.pointerId!==pid)return;const dy=e.clientY-y0;y0=null;pid=null;sh.style.transition='';sh.style.transform='';if(dy>70)closeSheets();};
  sh.querySelectorAll('.handle,.sheethead').forEach(h=>{h.addEventListener('pointerdown',start);h.addEventListener('pointermove',move);h.addEventListener('pointerup',end);h.addEventListener('pointercancel',end);h.addEventListener('touchmove',e=>{if(y0!==null)e.preventDefault();},{passive:false});});});
-$('undoBtn').onclick=()=>{if(lastDeleted){setQty(lastDeleted.key,lastDeleted.q);lastDeleted=null;}$('undo').classList.remove('show');};
+$('undoBtn').onclick=()=>{if(lastDeleted){setQty(lastDeleted.key,lastDeleted.q);lastDeleted=null;}hideUndo();};
 (function(){const l=document.querySelector('.logo');if(l){const c=l.cloneNode();c.className='aboutlogo';c.alt='شعار أكد';about.insertBefore(c,about.firstChild);}})();
 cart.forEach((q,key)=>syncRow(key));syncCart();syncChipFade();
 /* Ahmed brief enhancements */
