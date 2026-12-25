@@ -579,8 +579,8 @@ function syncCart(){
  if($('custName'))$('custName').setAttribute('aria-invalid',showNameError);
  if(lines.length&&!missing){
    const itemLines=lines.map((L,i)=>(i+1)+'. '+L.name+(L.dup?' ('+L.cat+')':'')+'\nالكمية: '+L.q+'\nالمبلغ: '+fmt(L.price*L.q)+' د.ع').join('\n\n');
-   const details=[];if(nm.trim())details.push('الاسم: '+nm.trim());if(table)details.push('رقم الطاولة: '+table);if(nt.trim())details.push('ملاحظات: '+nt.trim());
-   let msg='مرحباً أكد،\nأرغب بطلب ما يلي:\n\n*الأصناف*\n'+itemLines+'\n\n*المجموع الكلي: '+fmt(total)+' د.ع*'+(details.length?'\n\n*بيانات الطلب*\n'+details.join('\n'):'')+'\n\nشكراً لكم.';
+   const details=[];if(nm.trim())details.push('الاسم: '+nm.trim());if(table)details.push('رقم الطاولة: '+table);if(nt.trim())details.push('الملاحظات: '+nt.trim());
+   let msg='مرحباً أكد،\nأرغب بطلب ما يلي:\n\n'+itemLines+'\n\n*المجموع الكلي: '+fmt(total)+' د.ع*'+(details.length?'\n\n*البيانات*\n'+details.join('\n'):'')+'\n\nشكراً لكم.';
   wa.href='https://wa.me/9647768444644?text='+encodeURIComponent(msg);
   wa.classList.remove('off');wa.removeAttribute('tabindex');wa.setAttribute('aria-disabled','false');
  }else{wa.removeAttribute('href');wa.classList.add('off');wa.removeAttribute('tabindex');wa.setAttribute('aria-disabled','true');}
